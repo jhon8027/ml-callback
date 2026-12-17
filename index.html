@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Autorização recebida</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;color:#222;text-align:center}h1{font-size:1.4rem}</style>
+</head>
+<body>
+<h1 id="t">Autorização recebida</h1>
+<p id="m">Pode fechar esta aba. O sistema interno conclui a conexão.</p>
+<script>
+  // Página estática: não envia nada a nenhum servidor. Só informa o resultado.
+  var q = new URLSearchParams(location.search);
+  if (q.get("error")) {
+    document.getElementById("t").textContent = "Autorização não concluída";
+    document.getElementById("m").textContent = "O Mercado Livre informou: " + q.get("error");
+  } else if (!q.get("code")) {
+    document.getElementById("t").textContent = "Página de retorno";
+    document.getElementById("m").textContent = "Endereço de retorno do login do sistema interno.";
+  }
+</script>
+</body>
+</html>
